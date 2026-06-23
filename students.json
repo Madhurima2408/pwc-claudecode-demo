@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Alice",
+    "age": 17,
+    "grade": "A",
+    "score": 95,
+    "contact_email": "alice@school.edu",
+    "years_until_graduation": 1
+  },
+  {
+    "name": "Madhurima",
+    "age": 30,
+    "grade": "A",
+    "score": 95,
+    "contact_email": "madhurima@school.edu",
+    "years_until_graduation": 1
+  },
+  {
+    "name": "Test Student",
+    "age": 15,
+    "grade": "B"
+  },
+  {
+    "name": "David",
+    "age": "14",
+    "grade": "B",
+    "years_until_graduation": 4
+  },
+  {
+    "name": "Test User2",
+    "age": 16,
+    "grade": "A",
+    "years_until_graduation": 2
+  },
+  {
+    "name": "Test User2",
+    "age": 16,
+    "grade": "A",
+    "years_until_graduation": 2
+  }
+]
