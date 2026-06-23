@@ -28,10 +28,25 @@ def save_students(students):
 #  Feature 1: Add a new student
 # ─────────────────────────────────────────────
 def add_student(name, age, grade):
-    """Add a student record. Age must be an integer."""
+    """Add a student record with input validation.
+
+    Raises ValueError for empty names, invalid ages, or duplicate names.
+    """
+    if not name or not name.strip():
+        raise ValueError("Name cannot be empty.")
+
+    name = name.strip()
+
+    age = int(age)
+    if age < 0 or age > 120:
+        raise ValueError(f"Invalid age {age}. Must be between 0 and 120.")
+
     students = load_students()
 
-    years_left = 18 - int(age)
+    if any(s["name"] == name for s in students):
+        raise ValueError(f"Student '{name}' already exists.")
+
+    years_left = 18 - age
 
     new_student = {
         "name": name,

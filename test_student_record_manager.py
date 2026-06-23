@@ -105,7 +105,7 @@ class TestAddStudent:
         assert len(students) == len(sample_students) + 1
         added = students[-1]
         assert added["name"] == "Charlie"
-        assert added["age"] == "15"
+        assert added["age"] == 15
         assert added["grade"] == "C"
 
     def test_should_calculate_years_until_graduation(self, tmp_data_file):
@@ -139,6 +139,33 @@ class TestAddStudent:
         students = json.loads(tmp_data_file.read_text())
         added = students[-1]
         assert added["years_until_graduation"] == -2  # 18 - 20
+
+    def test_should_reject_empty_name(self, tmp_data_file):
+        with pytest.raises(ValueError, match="Name cannot be empty"):
+            srm.add_student("", 15, "B")
+
+    def test_should_reject_whitespace_only_name(self, tmp_data_file):
+        with pytest.raises(ValueError, match="Name cannot be empty"):
+            srm.add_student("   ", 15, "B")
+
+    def test_should_reject_negative_age(self, tmp_data_file):
+        with pytest.raises(ValueError, match="Invalid age"):
+            srm.add_student("Young", -1, "A")
+
+    def test_should_reject_age_over_120(self, tmp_data_file):
+        with pytest.raises(ValueError, match="Invalid age"):
+            srm.add_student("Old", 121, "A")
+
+    def test_should_reject_duplicate_name(self, tmp_data_file):
+        with pytest.raises(ValueError, match="already exists"):
+            srm.add_student("Alice", 15, "B")
+
+    def test_should_strip_whitespace_from_name(self, tmp_data_file):
+        srm.add_student("  Charlie  ", 15, "C")
+
+        students = json.loads(tmp_data_file.read_text())
+        added = students[-1]
+        assert added["name"] == "Charlie"
 
 
 # ─────────────────────────────────────────────
